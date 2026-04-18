@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 min-h-screen;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+/* index.css or App.css */
+@layer components {
+  .form-input-styled {
+    @apply w-full rounded-2xl border bg-white px-4 py-3 text-sm shadow-sm transition-all duration-200 ease-in-out;
+    @apply border-slate-200 text-slate-900 placeholder:text-slate-400;
+    @apply hover:border-slate-300;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none;
+    @apply dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-600 dark:hover:border-slate-600 dark:focus:border-primary;
+  }
+}
+

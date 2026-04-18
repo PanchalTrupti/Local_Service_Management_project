@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>API Test</title>
+<style>
+  body { font-family: monospace; padding: 20px; line-height: 1.6; }
+  .success { color: green; }
+  .error { color: red; }
+  .info { color: blue; }
+  pre { background: #f0f0f0; padding: 10px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>API Test Page</h1>
+<div id="output"></div>
+
+<script>
+const output = document.getElementById('output');
+
+function log(msg, type = 'info') {
+  const div = document.createElement('div');
+  div.className = type;
+  div.textContent = msg;
+  output.appendChild(div);
+  console.log(msg);
+}
+
+async function test() {
+  try {
+    log('Starting API test...', 'info');
+    log('Fetching from: http://localhost:5000/api/services', 'info');
+    
+    const response = await fetch('http://localhost:5000/api/services');
+    log(`Response status: ${response.status}`, 'info');
+    
+    const data = await response.json();
+    log(`Response received, type: ${typeof data}`, 'success');
+    
+    const pre = document.createElement('pre');
+    pre.textContent = JSON.stringify(data, null, 2).substring(0, 500);
+    output.appendChild(pre);
+    
+    if (data.data && Array.isArray(data.data)) {
+      log(`✓ Found ${data.data.length} services in response.data`, 'success');
+      log('First service: ' + data.data[0].title, 'success');
+    } else {
+      log('✗ No data.data array found', 'error');
+      log('Response keys: ' + Object.keys(data).join(', '), 'error');
+    }
+  } catch (error) {
+    log(`✗ Error: ${error.message}`, 'error');
+  }
+}
+
+test();
+</script>
+</body>
+</html>
+
